@@ -1,8 +1,21 @@
 # WhatsApp Messaging API by Retention Stack for Zapier
 
-This private Zapier Platform CLI integration connects one WhatsApp Session per
-Zapier connection. Use **Send Text**, **Send Image**, **Send File**, or
-**New Incoming Message** with the Direct Cloud API.
+![Retention Stack product logo](assets/retention-stack.png)
+
+Use the Direct Cloud API in Classic Zaps for messaging, WhatsApp Session
+management, presence, groups, broadcast channels, and contact lookup. The
+[endpoint inventory](COVERAGE.md) maps all 66 documented operations.
+
+- A **Session Token** (`ch_live_...`) selects its own WhatsApp Session. Existing
+  connections and the Send Text, Send Image, Send File, and New Incoming Message
+  steps from version 0.1.0 keep their keys.
+- An **Account API Key** (`ak_live_...`) can select a named session in each
+  step. Use List Sessions to find names. Create Session needs an Account API
+  Key. Start Session can omit the name only when the account has no sessions.
+
+Version 0.2.0 adds 54 actions and two searches. Test it in a draft using an owned
+test WhatsApp Session before updating an existing Zap. Destructive steps require
+**Confirm this change** to be set to Yes and will run on every triggered run.
 
 ## Build and verify locally
 

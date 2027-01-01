@@ -1,7 +1,7 @@
-const { apiRequest } = require('../lib/api');
+const { apiRequest, sessionField, sessionName } = require('../lib/api');
 const { messageId } = require('../lib/message');
 
-const WEBHOOK_PATH = '/v1/sessions/me/webhooks';
+const webhookPath = (name) => `/v1/sessions/${encodeURIComponent(name)}/webhooks`;
 const sample = {
   id: 'false_15551234567@c.us_SAMPLE',
   session: 'example-session',
@@ -22,16 +22,18 @@ function webhookUrl(z, value) {
 
 async function performSubscribe(z, bundle) {
   const url = webhookUrl(z, bundle.targetUrl);
-  await apiRequest(z, bundle, WEBHOOK_PATH, {
+  const session = sessionName(z, bundle);
+  await apiRequest(z, bundle, webhookPath(session), {
     method: 'POST',
     body: { webhookUrl: url, events: ['message'] },
   });
-  return { id: url };
+  return session === 'me' ? { id: url } : { id: url, session };
 }
 
 async function performUnsubscribe(z, bundle) {
   const url = webhookUrl(z, bundle.subscribeData?.id);
-  await apiRequest(z, bundle, WEBHOOK_PATH, {
+  const session = bundle.subscribeData?.session ?? sessionName(z, bundle);
+  await apiRequest(z, bundle, webhookPath(session), {
     method: 'DELETE',
     body: { webhookUrl: url },
     ignoreMissingWebhook: true,
@@ -67,6 +69,7 @@ module.exports = {
   },
   operation: {
     type: 'hook',
+    inputFields: [sessionField],
     performSubscribe,
     performUnsubscribe,
     perform,

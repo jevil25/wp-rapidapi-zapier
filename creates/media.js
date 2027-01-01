@@ -1,4 +1,4 @@
-const { apiRequest } = require('../lib/api');
+const { apiRequest, sessionField, sessionName } = require('../lib/api');
 const { receiptFields, receiptSample, recipientField, requiredText, sendReceipt } = require('../lib/message');
 
 function mediaFile(z, input) {
@@ -36,19 +36,24 @@ function mediaAction({ key, noun, label, description }) {
     operation: {
       inputFields: [
         recipientField,
+      sessionField,
         { key: 'file', label: 'File', type: 'file', helpText: 'Map a file from a previous step. Leave the other attachment source fields empty.' },
         { key: 'fileUrl', label: 'File URL', type: 'string', helpText: 'Use a direct HTTPS download link that the WhatsApp API can access.' },
         { key: 'fileData', label: 'Base64 File Data', type: 'text', helpText: 'Enter base64 file contents without the data URL prefix.' },
         { key: 'filename', label: 'Filename', type: 'string', helpText: 'Include the file extension, for example receipt.pdf.' },
         { key: 'mimeType', label: 'MIME Type', type: 'string', helpText: 'For example image/png or application/pdf.' },
         { key: 'caption', label: 'Caption', type: 'text' },
+        { key: 'reply_to', label: 'Reply to message ID', type: 'string' },
+        { key: 'mentions', label: 'Mentioned contacts', type: 'string', list: true },
       ],
       perform: async (z, bundle) => {
         const input = bundle.inputData;
         const body = {
-          session: 'me',
+          session: sessionName(z, bundle),
           chatId: requiredText(z, input.recipient, 'a recipient').trim(),
           file: mediaFile(z, input),
+          reply_to: input.reply_to,
+          mentions: input.mentions,
         };
         if (input.caption?.trim()) body.caption = input.caption;
         return sendReceipt(await apiRequest(z, bundle, `/v1/${key}`, { method: 'POST', body }));
