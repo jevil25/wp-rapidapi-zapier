@@ -1,4 +1,5 @@
 const core = require('zapier-platform-core');
+const { operationMap } = require('./lib/operations');
 
 const authentication = require('./authentication');
 const sendText = require('./creates/sendText');
@@ -10,12 +11,14 @@ module.exports = {
   version: require('./package.json').version,
   platformVersion: core.version,
   authentication,
-  flags: { cleanInputData: false },
+  flags: { cleanInputData: false, skipHttpPatch: true },
   creates: {
     [sendText.key]: sendText,
     [sendImage.key]: sendImage,
     [sendFile.key]: sendFile,
+    ...operationMap('action'),
   },
+  searches: operationMap('search'),
   triggers: {
     [newIncomingMessage.key]: newIncomingMessage,
   },
