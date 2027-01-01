@@ -27,7 +27,11 @@ runtime dependencies because CLI 19.4.0 can omit a required module when pruning.
    integration. Run `npx zapier-platform link` to select the intended app, or use
    `npx zapier-platform register "WhatsApp Messaging API by Retention Stack"` to
    register a new one. Confirm the intended account and app before uploading.
-3. Run `npx zapier-platform upload` to upload the two verified archives. Open that
+3. For a new app, Zapier requires the first upload to be version `0.0.0`. In a
+   clean checkout, run `npm version 0.0.0 --no-git-tag-version`, build, and run
+   `npx zapier-platform upload`. Restore that checkout's original package and
+   lockfile versions before building the release you intend to test.
+4. Build and run `npx zapier-platform upload` for that release. Open the uploaded
    version in the Classic Zap editor using the same account. [Zapier CLI guide][cli]
 
 ## Check the private version in the editor
