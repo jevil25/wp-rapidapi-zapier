@@ -1,0 +1,22 @@
+{
+  "name": "retention-stack-whatsapp-zapier",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zapier integration for the WhatsApp Messaging API by Retention Stack",
+  "main": "index.js",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "zapier-platform validate --without-style",
+    "build": "zapier-platform build --disable-dependency-detection"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.4.0"
+  },
+  "devDependencies": {
+    "nock": "14.0.12",
+    "zapier-platform-cli": "19.4.0"
+  }
+}
